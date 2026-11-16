@@ -12,16 +12,67 @@
 </p>
 
 <p align="center">
+  <a href="#configuration">Configuration</a> ·
   <a href="#install">Install</a> ·
   <a href="https://github.com/krate-apps/fleet">Fleet</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket">Official bucket</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket/blob/main/extensions.md">All extensions</a> ·
   <a href="https://github.com/krate-apps/fleet/blob/main/docs/developer/create-extension.md">Create an extension</a>
+
 </p>
 
 ---
 
 <p align="center"><code>org.fleet.websearch</code> · official Fleet extension · SDK worker package</p>
+
+
+<!-- fleet-config:start -->
+## Configuration
+
+Turn this extension **on/off** with **Extensions → Activate / Deactivate**. There is no separate Enabled checkbox in settings; Apply only saves options. After a Fleet host upgrade, use **Reload workers** if RPC returns `extension worker not active`.
+
+### Parameters
+
+#### Search torrent sites
+
+Search packaged engines and optionally add results to a client.
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| Query (`query`) | text | yes | — |
+| Engine name (empty = all packaged + user) (`engine`) | text | no | — |
+| Intake gatewayId (optional; empty = default client) (`gatewayId`) | text | no | — |
+| Label after enqueue (magnet infohash when known) (`label`) | text | no | — |
+| Sort (engine\|size\|size-asc\|title) (`sortBy`) | text | no | — |
+| Filter kind (magnet\|torrent\|empty) (`filterKind`) | text | no | — |
+| Enqueue found magnets / .torrent links (`add`) | boolean | no | — |
+| Dry-run enqueue (preview notice only) (`dryRun`) | boolean | no | When Add is checked, dry-run shows what would be enqueued without calling intake. |
+
+#### User engines + defaults
+
+Search packaged engines and optionally add results to a client.
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| User engines (`enginesText`) | textarea | no | One per line: Name\|URL with {query}\|minIntervalMs. Packaged Nyaa/SolidTorrents/TorrentsCSV are built-in read-only. |
+| Default intake gatewayId (`gatewayId`) | text | no | — |
+| Default label on enqueue (`label`) | text | no | — |
+
+### Actions
+
+| Action | Notes |
+| --- | --- |
+| Reset packaged engines (keep non-colliding user engines) | Destructive; Target: `global` |
+
+### Additional UI
+
+The Configure UI adds:
+
+- **Engine list** — packaged engines plus optional user engines (one definition per line in the engines textarea).
+- **Results table** — title, size, kind, parse diagnostics; enqueue one hit or all (respects Preview-only).
+- **Save defaults** — persists gateway, label, and user engines for the next search.
+
+<!-- fleet-config:end -->
 
 ## Install
 
