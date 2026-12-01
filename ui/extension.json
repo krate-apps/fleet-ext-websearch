@@ -1,17 +1,17 @@
 {
-  "schema": 1,
+  "schema": 2,
   "extensionId": "org.fleet.websearch",
   "pages": [
     {
       "id": "search",
-      "title": "Web Search",
+      "title": "pages.search.title",
       "route": "/ext/org.fleet.websearch/search"
     }
   ],
   "actions": [
     {
       "id": "reset-defaults",
-      "label": "Reset packaged engines (keep non-colliding user engines)",
+      "label": "actions.reset-defaults.label",
       "target": "global",
       "danger": true
     }
@@ -19,85 +19,85 @@
   "panels": [
     {
       "id": "extsearch-settings",
-      "title": "Web Search",
+      "title": "panels.extsearch-settings.title",
       "placement": "settings"
     }
   ],
   "forms": [
     {
       "id": "extsearch-search",
-      "title": "Search torrent sites",
+      "title": "forms.extsearch-search.title",
       "fields": [
         {
           "name": "query",
-          "label": "Query",
+          "label": "forms.extsearch-search.fields.query.label",
           "kind": "text",
           "required": true
         },
         {
           "name": "engine",
-          "label": "Engine name (empty = all packaged + user)",
+          "label": "forms.extsearch-search.fields.engine.label",
           "kind": "text"
         },
         {
           "name": "gatewayId",
-          "label": "Intake gatewayId (optional; empty = default client)",
+          "label": "forms.extsearch-search.fields.gatewayId.label",
           "kind": "text"
         },
         {
           "name": "label",
-          "label": "Label after enqueue (magnet infohash when known)",
+          "label": "forms.extsearch-search.fields.label.label",
           "kind": "text"
         },
         {
           "name": "sortBy",
-          "label": "Sort (engine|size|size-asc|title)",
+          "label": "forms.extsearch-search.fields.sortBy.label",
           "kind": "text"
         },
         {
           "name": "filterKind",
-          "label": "Filter kind (magnet|torrent|empty)",
+          "label": "forms.extsearch-search.fields.filterKind.label",
           "kind": "text"
         },
         {
           "name": "add",
-          "label": "Enqueue found magnets / .torrent links",
+          "label": "forms.extsearch-search.fields.add.label",
           "kind": "boolean"
         },
         {
           "name": "dryRun",
-          "label": "Dry-run enqueue (preview notice only)",
+          "label": "forms.extsearch-search.fields.dryRun.label",
           "kind": "boolean",
-          "help": "When Add is checked, dry-run shows what would be enqueued without calling intake."
+          "help": "forms.extsearch-search.fields.dryRun.help"
         }
       ],
-      "description": "Search packaged engines and optionally add results to a client."
+      "description": "forms.extsearch-search.description"
     },
     {
       "id": "extsearch-settings",
-      "title": "User engines + defaults",
+      "title": "forms.extsearch-settings.title",
       "fields": [
         {
           "name": "enginesText",
-          "label": "User engines",
+          "label": "forms.extsearch-settings.fields.enginesText.label",
           "kind": "textarea",
-          "help": "One per line: Name|URL with {query}|minIntervalMs. Packaged Nyaa/SolidTorrents/TorrentsCSV are built-in read-only.",
+          "help": "forms.extsearch-settings.fields.enginesText.help",
           "rows": 8
         },
         {
           "name": "gatewayId",
-          "label": "Default intake gatewayId",
+          "label": "forms.extsearch-settings.fields.gatewayId.label",
           "kind": "text"
         },
         {
           "name": "label",
-          "label": "Default label on enqueue",
+          "label": "forms.extsearch-settings.fields.label.label",
           "kind": "text"
         }
       ],
       "loadMethod": "ext.websearch.getSettings",
       "submitMethod": "ext.websearch.saveSettings",
-      "description": "Search packaged engines and optionally add results to a client."
+      "description": "forms.extsearch-settings.description"
     }
   ]
 }
